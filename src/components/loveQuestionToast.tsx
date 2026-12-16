@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import confetti from 'canvas-confetti'
-import { Heart, Sparkles, RefreshCw } from 'lucide-react'
+import { Heart, Sparkles, RefreshCw, ArrowRight } from 'lucide-react'
 
 const EVASION_MESSAGES = [
   'Wait... think carefully! 🥺',
@@ -12,7 +12,7 @@ const EVASION_MESSAGES = [
   'Resistance is mathematically impossible! 💖',
 ]
 
-export function LoveQuestionToast() {
+export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void }) {
   const [hasAccepted, setHasAccepted] = useState(false)
   const [evasionCount, setEvasionCount] = useState(0)
   const [noPosition, setNoPosition] = useState<{ x: number; y: number } | null>(null)
@@ -248,14 +248,36 @@ export function LoveQuestionToast() {
               Happy Anniversary, my love! ♾️
             </p>
 
-            {/* Replay Button */}
-            <button
-              onClick={resetAll}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/20 hover:border-[#00f0ff] text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5 text-[#00f0ff]" />
-              Re-initialize Protocol
-            </button>
+            {/* Action Buttons */}
+            <div className="flex items-center justify-center gap-3 flex-wrap">
+              {/* Next Page Button */}
+              {onEnterNext && (
+                <motion.button
+                  onClick={onEnterNext}
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-mono font-bold text-white tracking-widest cursor-pointer"
+                  style={{
+                    background:
+                      'linear-gradient(135deg, rgba(255, 0, 127, 0.85), rgba(0, 240, 255, 0.85))',
+                    boxShadow:
+                      '0 0 25px rgba(255, 0, 127, 0.55), 0 0 50px rgba(0, 240, 255, 0.35)',
+                  }}
+                >
+                  CONTINUE
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              )}
+
+              {/* Replay Button */}
+              <button
+                onClick={resetAll}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/5 border border-white/20 hover:border-[#00f0ff] text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5 text-[#00f0ff]" />
+                Re-initialize Protocol
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
