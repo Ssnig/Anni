@@ -3,9 +3,10 @@ import { Heart, ArrowLeft, Sparkles } from 'lucide-react'
 
 interface NextPageProps {
     onGoBack?: () => void
+    onOpenMemory?: () => void
 }
 
-export function NextPage({ onGoBack }: NextPageProps) {
+export function NextPage({ onGoBack, onOpenMemory }: NextPageProps) {
     return (
         <div className="relative z-20 flex flex-col items-center justify-center p-4 w-full max-w-2xl select-none">
             <motion.div
@@ -43,12 +44,28 @@ export function NextPage({ onGoBack }: NextPageProps) {
 
                 {/* Placeholder slots for the real next-page content */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-                    {['Memory Lane', 'Future Plans', 'Reasons I Love You'].map((label, i) => (
+                    {onOpenMemory ? (
+                        <motion.button
+                            onClick={onOpenMemory}
+                            whileHover={{ scale: 1.04, borderColor: 'rgba(0,240,255,0.6)' }}
+                            whileTap={{ scale: 0.97 }}
+                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-left text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
+                        >
+                            <span className="text-[#00f0ff] block mb-1">01</span>
+                            Memory Lane →
+                        </motion.button>
+                    ) : (
+                        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400">
+                            <span className="text-[#00f0ff] block mb-1">01</span>
+                            Memory Lane
+                        </div>
+                    )}
+                    {['Future Plans', 'Reasons I Love You'].map((label, i) => (
                         <div
                             key={label}
-                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400 hover:border-[#00f0ff]/50 hover:text-white transition-all cursor-default"
+                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400"
                         >
-                            <span className="text-[#00f0ff] block mb-1">0{i + 1}</span>
+                            <span className="text-[#00f0ff] block mb-1">0{i + 2}</span>
                             {label}
                         </div>
                     ))}

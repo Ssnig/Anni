@@ -4,11 +4,18 @@ import { LiquidMercuryCanvas } from './components/LiquidMercuryCanvas'
 import { HeartCursorTrail } from './components/HeartCursorTrail'
 import { LoveQuestionToast } from './components/LoveQuestionToast'
 import { NextPage } from './components/NextPage'
+import { MemoryLane } from './components/MemoryLane'
 import { TunnelLoader } from './components/TunnelLoader'
 
+type Stage = 'gate' | 'next' | 'memory'
+
 function App() {
-  const [stage, setStage] = useState<'gate' | 'next'>('gate')
-  const [tunneling, setTunneling] = useState(false)
+  const [stage, setStage] = useState<Stage>('gate')
+  const [tunnelTo, setTunnelTo] = useState<Stage | null>(null)
+
+  const travelTo = (target: Stage) => {
+    setTunnelTo(target)
+  }
 
   return (
     <main className="relative min-h-screen bg-[#020104] text-white flex flex-col items-center justify-center overflow-hidden cursor-crosshair select-none">
@@ -21,19 +28,26 @@ function App() {
       {/* Layer 2: Glowing Heart & Cyber Spark Cursor Trail */}
       <HeartCursorTrail />
 
-      {/* Layer 3: Stage content — Love Question Gate or Next Page */}
-      {stage === 'gate' ? (
-        <LoveQuestionToast onEnterNext={() => setTunneling(true)} />
-      ) : (
-        <NextPage onGoBack={() => setStage('gate')} />
+      {/* Layer 3: Stage content — Gate, Next Page hub, or Memory Lane */}
+      {stage === 'gate' && (
+        <LoveQuestionToast onEnterNext={() => travelTo('next')} />
+      )}
+      {stage === 'next' && (
+        <NextPage
+          onGoBack={() => setStage('gate')}
+          onOpenMemory={() => travelTo('memory')}
+        />
+      )}
+      {stage === 'memory' && (
+        <MemoryLane onGoBack={() => setStage('next')} />
       )}
 
-      {/* Tunnel transition overlay — plays while "loading" the next page */}
-      {tunneling && (
+      {/* Tunnel transition overlay — plays whenever traveling between pages */}
+      {tunnelTo && (
         <TunnelLoader
           onComplete={() => {
-            setTunneling(false)
-            setStage('next')
+            setStage(tunnelTo)
+            setTunnelTo(null)
           }}
         />
       )}
