@@ -1,13 +1,14 @@
 import { motion } from 'motion/react'
-import { Heart, ArrowLeft, Sparkles, HeartHandshake } from 'lucide-react'
+import { Heart, ArrowLeft, Sparkles, HeartHandshake, Blocks } from 'lucide-react'
 
 interface NextPageProps {
     onGoBack?: () => void
     onOpenMemory?: () => void
     onOpenReasons?: () => void
+    onOpenPlans?: () => void
 }
 
-export function NextPage({ onGoBack, onOpenMemory, onOpenReasons }: NextPageProps) {
+export function NextPage({ onGoBack, onOpenMemory, onOpenReasons, onOpenPlans }: NextPageProps) {
     return (
         <div className="relative z-20 flex flex-col items-center justify-center p-4 w-full max-w-2xl select-none">
             <motion.div
@@ -61,10 +62,24 @@ export function NextPage({ onGoBack, onOpenMemory, onOpenReasons }: NextPageProp
                             Memory Lane
                         </div>
                     )}
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400">
-                        <span className="text-[#00f0ff] block mb-1">02</span>
-                        Future Plans
-                    </div>
+                    {onOpenPlans ? (
+                        <motion.button
+                            onClick={onOpenPlans}
+                            whileHover={{ scale: 1.04, borderColor: 'rgba(245,158,11,0.6)' }}
+                            whileTap={{ scale: 0.97 }}
+                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-left text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
+                        >
+                            <span className="flex items-center gap-1.5 text-[#f59e0b] mb-1">
+                                02 <Blocks className="w-3 h-3" />
+                            </span>
+                            Future Plans →
+                        </motion.button>
+                    ) : (
+                        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400">
+                            <span className="text-[#00f0ff] block mb-1">02</span>
+                            Future Plans
+                        </div>
+                    )}
                     {onOpenReasons ? (
                         <motion.button
                             onClick={onOpenReasons}
