@@ -131,12 +131,12 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
             </div>
 
             {/* The Question */}
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[#00f0ff] via-white to-[#ff007f] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,0,127,0.5)] mb-3">
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-linear-to-r from-[#00f0ff] via-white to-[#ff007f] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,0,127,0.5)] mb-3">
               Do you Love me?
             </h2>
 
             {/* Subtitle / Playful Warnings */}
-            <p className="text-sm font-mono text-gray-300 min-h-[1.5rem] mb-8">
+            <p className="text-sm font-mono text-gray-300 min-h-6 mb-8">
               {evasionCount === 0
                 ? 'Select your neural confirmation below: ✨'
                 : EVASION_MESSAGES[(evasionCount - 1) % EVASION_MESSAGES.length]}

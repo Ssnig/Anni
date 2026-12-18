@@ -1,12 +1,13 @@
 import { motion } from 'motion/react'
-import { Heart, ArrowLeft, Sparkles } from 'lucide-react'
+import { Heart, ArrowLeft, Sparkles, HeartHandshake } from 'lucide-react'
 
 interface NextPageProps {
     onGoBack?: () => void
     onOpenMemory?: () => void
+    onOpenReasons?: () => void
 }
 
-export function NextPage({ onGoBack, onOpenMemory }: NextPageProps) {
+export function NextPage({ onGoBack, onOpenMemory, onOpenReasons }: NextPageProps) {
     return (
         <div className="relative z-20 flex flex-col items-center justify-center p-4 w-full max-w-2xl select-none">
             <motion.div
@@ -33,7 +34,7 @@ export function NextPage({ onGoBack, onOpenMemory }: NextPageProps) {
                     <Sparkles className="absolute top-0 right-0 w-6 h-6 text-[#ff007f] animate-spin" />
                 </div>
 
-                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-[#ff007f] via-white to-[#00f0ff] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(0,240,255,0.5)] mb-4">
+                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-linear-to-r from-[#ff007f] via-white to-[#00f0ff] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(0,240,255,0.5)] mb-4">
                     The Next Chapter
                 </h2>
 
@@ -60,15 +61,28 @@ export function NextPage({ onGoBack, onOpenMemory }: NextPageProps) {
                             Memory Lane
                         </div>
                     )}
-                    {['Future Plans', 'Reasons I Love You'].map((label, i) => (
-                        <div
-                            key={label}
-                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400"
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400">
+                        <span className="text-[#00f0ff] block mb-1">02</span>
+                        Future Plans
+                    </div>
+                    {onOpenReasons ? (
+                        <motion.button
+                            onClick={onOpenReasons}
+                            whileHover={{ scale: 1.04, borderColor: 'rgba(255,0,127,0.6)' }}
+                            whileTap={{ scale: 0.97 }}
+                            className="rounded-2xl border border-white/10 bg-white/5 p-4 text-left text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
                         >
-                            <span className="text-[#00f0ff] block mb-1">0{i + 2}</span>
-                            {label}
+                            <span className="flex items-center gap-1.5 text-[#ff007f] mb-1">
+                                03 <HeartHandshake className="w-3 h-3" />
+                            </span>
+                            Reasons I Love You →
+                        </motion.button>
+                    ) : (
+                        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs font-mono text-gray-400">
+                            <span className="text-[#00f0ff] block mb-1">03</span>
+                            Reasons I Love You
                         </div>
-                    ))}
+                    )}
                 </div>
 
                 {/* Back Button */}

@@ -16,7 +16,7 @@ export function CyberMatrixRain({
         const ctx = canvas.getContext('2d', { alpha: false })
         if (!ctx) return
         let animId: number
-        let dpr = Math.min(window.devicePixelRatio || 1, 2)
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5)
         let width = 0
         let height = 0
         let scaledFontSize = fontSize * dpr
@@ -113,7 +113,7 @@ export function CyberMatrixRain({
 
         let streams: Stream[] = []
         const handleResize = () => {
-            dpr = Math.min(window.devicePixelRatio || 1, 2)
+            dpr = Math.min(window.devicePixelRatio || 1, 1.5)
             width = canvas.width = window.innerWidth * dpr
             height = canvas.height = window.innerHeight * dpr
             scaledFontSize = fontSize * dpr

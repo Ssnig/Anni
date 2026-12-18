@@ -20,7 +20,7 @@ export function HeartCursorTrail() {
         let hasMoved = false
         let colorIndex = 0
         const resize = () => {
-            const dpr = window.devicePixelRatio || 1
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
             canvas.width = window.innerWidth * dpr
             canvas.height = window.innerHeight * dpr
             ctx.scale(dpr, dpr)
@@ -47,7 +47,7 @@ export function HeartCursorTrail() {
             ctx.bezierCurveTo(14,-8,5,-12,0,-4)
             ctx.closePath()
 
-            ctx.shadowBlur =10
+            ctx.shadowBlur =6
             ctx.shadowColor=color
             ctx.strokeStyle=color
             ctx.lineWidth=1.6
@@ -60,7 +60,7 @@ export function HeartCursorTrail() {
         const drawSpark = (x:number,y:number,size:number,color:string)=>{
             ctx.save()
             ctx.translate(x,y)
-            ctx.shadowBlur=8
+            ctx.shadowBlur=5
             ctx.shadowColor=color
             ctx.fillStyle=color
             
@@ -88,6 +88,7 @@ export function HeartCursorTrail() {
                     colorIndex =(colorIndex + 1)%CYBER_COLORS.length
                     const  isHeart=Math.random()>0.35
 
+                    if (particles.length >= 240) particles.shift()
                     particles.push({
                         x:clientX+(Math.random()-0.5)*10,
                         y:clientY +(Math.random()-0.5)*10,
@@ -124,8 +125,11 @@ export function HeartCursorTrail() {
                 for(let j=i+1;j<particles.length;j++){
                     const p1 = particles[i]
                     const p2 = particles[j]
-                    const dist = Math.hypot(p1.x-p2.x,p1.y-p2.y)
-                    if(dist<40){
+                    const dx = p1.x-p2.x
+                    const dy = p1.y-p2.y
+                    const distSq = dx*dx + dy*dy
+                    if(distSq<1600){
+                        const dist = Math.sqrt(distSq)
                         const alpha = (1-dist/40)*Math.min(p1.life,p2.life)*0.25
                         ctx.strokeStyle = `rgba(0,240,255,${alpha})`
                         ctx.lineWidth = 0.8

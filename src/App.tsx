@@ -5,9 +5,10 @@ import { HeartCursorTrail } from './components/HeartCursorTrail'
 import { LoveQuestionToast } from './components/LoveQuestionToast'
 import { NextPage } from './components/NextPage'
 import { MemoryLane } from './components/MemoryLane'
+import { ReasonsRain } from './components/ReasonsRain'
 import { TunnelLoader } from './components/TunnelLoader'
 
-type Stage = 'gate' | 'next' | 'memory'
+type Stage = 'gate' | 'next' | 'memory' | 'reasons'
 
 function App() {
   const [stage, setStage] = useState<Stage>('gate')
@@ -28,7 +29,7 @@ function App() {
       {/* Layer 2: Glowing Heart & Cyber Spark Cursor Trail */}
       <HeartCursorTrail />
 
-      {/* Layer 3: Stage content — Gate, Next Page hub, or Memory Lane */}
+      {/* Layer 3: Stage content — Gate, Next Page hub, Memory Lane, or Reasons Rain */}
       {stage === 'gate' && (
         <LoveQuestionToast onEnterNext={() => travelTo('next')} />
       )}
@@ -36,10 +37,14 @@ function App() {
         <NextPage
           onGoBack={() => setStage('gate')}
           onOpenMemory={() => travelTo('memory')}
+          onOpenReasons={() => travelTo('reasons')}
         />
       )}
       {stage === 'memory' && (
         <MemoryLane onGoBack={() => setStage('next')} />
+      )}
+      {stage === 'reasons' && (
+        <ReasonsRain onGoBack={() => setStage('next')} />
       )}
 
       {/* Tunnel transition overlay — plays whenever traveling between pages */}

@@ -30,10 +30,10 @@ export function LiquidMercuryCanvas() {
         const waves: MercuryWave[] = []
         const droplets: MercuryDroplet[] = []
         const resize = () => {
-            const dpr = window.devicePixelRatio || 1
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
             canvas.width = window.innerWidth * dpr
             canvas.height = window.innerHeight * dpr
-            ctx.scale(dpr, dpr)
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
         }
         resize()
         window.addEventListener('resize',resize)

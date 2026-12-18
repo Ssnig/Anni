@@ -36,6 +36,8 @@ interface MemoryLaneProps {
 export function MemoryLane({ onGoBack }: MemoryLaneProps) {
     const sceneRef = useRef<HTMLDivElement | null>(null)
     const ringRef = useRef<HTMLDivElement | null>(null)
+    const itemEls = useRef<(HTMLDivElement | null)[]>([])
+    const visRef = useRef<boolean[]>(MEMORIES.map(() => true))
     const rotRef = useRef(0)
     const velRef = useRef(0)
     const dragRef = useRef({ active: false, lastX: 0 })
@@ -56,6 +58,21 @@ export function MemoryLane({ onGoBack }: MemoryLaneProps) {
             if (ringRef.current) {
                 ringRef.current.style.transform = `rotateY(${rotRef.current}deg)`
             }
+
+            // Frustum culling: skip painting cards turned away from camera
+            for (let i = 0; i < MEMORIES.length; i++) {
+                const el = itemEls.current[i]
+                if (!el) continue
+                let a = (i * SPACING + rotRef.current) % 360
+                if (a > 180) a -= 360
+                if (a < -180) a += 360
+                const visible = Math.abs(a) <= 100
+                if (visible !== visRef.current[i]) {
+                    visRef.current[i] = visible
+                    el.style.visibility = visible ? 'visible' : 'hidden'
+                }
+            }
+
             const idx = Math.round(rotRef.current / SPACING) % ITEM_COUNT
             setCurrent((prev) => (prev === idx ? prev : idx))
             raf = requestAnimationFrame(loop)
@@ -158,11 +175,14 @@ export function MemoryLane({ onGoBack }: MemoryLaneProps) {
                     <div
                         ref={ringRef}
                         className="absolute left-0 top-0"
-                        style={{ transformStyle: 'preserve-3d' }}
+                        style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
                     >
                         {MEMORIES.map((m) => (
                             <div
                                 key={m.id}
+                                ref={(el) => {
+                                    itemEls.current[m.id] = el
+                                }}
                                 className="absolute left-0 top-0 w-44 md:w-52 pointer-events-none"
                                 style={{
                                     transform: `rotateY(${m.id * SPACING}deg) translateZ(${TUNNEL_RADIUS}px) translate(-50%, -50%)`,
@@ -175,7 +195,7 @@ export function MemoryLane({ onGoBack }: MemoryLaneProps) {
                                     transition={{ delay: 0.15 + m.id * 0.03, duration: 0.5 }}
                                     className="rounded-2xl border border-white/15 bg-[#0d0819]/90 p-2"
                                     style={{
-                                        boxShadow: `0 0 30px hsla(${m.hue}, 90%, 60%, 0.18), inset 0 1px 1px rgba(255,255,255,0.15)`,
+                                        boxShadow: `0 0 16px hsla(${m.hue}, 90%, 60%, 0.16), inset 0 1px 1px rgba(255,255,255,0.15)`,
                                     }}
                                 >
                                     {/* Aspect-ratio-locked placeholder */}
