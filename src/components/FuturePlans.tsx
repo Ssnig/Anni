@@ -452,7 +452,7 @@ export function FuturePlans({ onGoBack }: FuturePlansProps) {
                         }}
                     >
                         <div
-                            className="grid gap-[2px]"
+                            className="grid gap-0.5"
                             style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
                         >
                             {display.map((row, r) =>
@@ -591,11 +591,11 @@ export function FuturePlans({ onGoBack }: FuturePlansProps) {
                             <div className="text-[9px] font-mono tracking-[0.3em] text-[#00f0ff] uppercase mb-2">
                                 Next
                             </div>
-                            <div className="grid gap-[2px]" style={{ gridTemplateColumns: 'repeat(4, 12px)' }}>
+                            <div className="grid gap-0.5" style={{ gridTemplateColumns: 'repeat(4, 12px)' }}>
                                 {nextMatrix.flat().map((v, i) => (
                                     <div
                                         key={i}
-                                        className="w-3 h-3 rounded-[2px]"
+                                        className="w-3 h-3 rounded-xs"
                                         style={
                                             v
                                                 ? {
@@ -632,7 +632,7 @@ export function FuturePlans({ onGoBack }: FuturePlansProps) {
             </div>
 
             {/* Touch controls */}
-            <div className="grid grid-cols-5 gap-2 px-4 pb-5 w-full max-w-[340px] mx-auto">
+            <div className="grid grid-cols-5 gap-2 px-4 pb-5 w-full max-w-85 mx-auto">
                 <ControlButton label="Rotate" onPress={tryRotate}>
                     <RotateCw className="w-5 h-5" />
                 </ControlButton>
