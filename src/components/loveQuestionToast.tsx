@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import confetti from 'canvas-confetti'
 import { Heart, Sparkles, RefreshCw, ArrowRight } from 'lucide-react'
@@ -17,6 +17,9 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
   const [evasionCount, setEvasionCount] = useState(0)
   const [noPosition, setNoPosition] = useState<{ x: number; y: number } | null>(null)
   const yesButtonRef = useRef<HTMLButtonElement | null>(null)
+  const noButtonRef = useRef<HTMLDivElement | null>(null)
+  const pointerPos = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
+  const lastDodgeRef = useRef(0)
 
   // Trigger heart confetti celebration
   const handleAccept = () => {
@@ -51,35 +54,42 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
     }, 250)
   }
 
-  // Teleport the 'No' button to a safe random screen position
-  const dodgeNoButton = (e: React.MouseEvent | React.TouchEvent) => {
-    e.preventDefault()
-    const padding = 60
-    const bubbleSize = 90
-    const maxX = window.innerWidth - bubbleSize - padding
-    const maxY = window.innerHeight - bubbleSize - padding
-    const minX = padding
-    const minY = padding
+  // Teleport the 'No' button to a random safe viewport position
+  const dodgeNoButton = (e?: React.MouseEvent | React.TouchEvent) => {
+    // Throttle so pointerenter + pointerdown on touch don't double-dodge
+    const now = performance.now()
+    if (now - lastDodgeRef.current < 90) return
+    lastDodgeRef.current = now
+    if (e) e.preventDefault()
 
-    // Get current cursor/touch position to avoid spawning right under it
-    let cursorX = window.innerWidth / 2
-    let cursorY = window.innerHeight / 2
-    if ('clientX' in e) {
-      cursorX = e.clientX
-      cursorY = e.clientY
-    } else if (e.touches && e.touches[0]) {
-      cursorX = e.touches[0].clientX
-      cursorY = e.touches[0].clientY
+    // Cursor position: from the event if present, else the tracked pointer
+    let cursorX = pointerPos.current.x
+    let cursorY = pointerPos.current.y
+    if (e) {
+      if ('clientX' in e) {
+        cursorX = e.clientX
+        cursorY = e.clientY
+      } else if (e.touches && e.touches[0]) {
+        cursorX = e.touches[0].clientX
+        cursorY = e.touches[0].clientY
+      }
     }
 
-    let newX = 0
-    let newY = 0
+    const BUBBLE_BOX = 120 // bubble + CHASE ME tag clearance
+    const EDGE_PAD = 72
+    const minX = EDGE_PAD
+    const minY = EDGE_PAD + 30 // keep the CHASE ME tag below the top edge
+    const maxX = window.innerWidth - BUBBLE_BOX - EDGE_PAD
+    const maxY = window.innerHeight - BUBBLE_BOX - EDGE_PAD
+
+    let newX = minX
+    let newY = minY
     let attempts = 0
 
     // Ensure we don't spawn right on the cursor or on top of the Yes button
-    while (attempts < 20) {
-      newX = minX + Math.random() * (maxX - minX)
-      newY = minY + Math.random() * (maxY - minY)
+    while (attempts < 24) {
+      newX = minX + Math.random() * Math.max(0, maxX - minX)
+      newY = minY + Math.random() * Math.max(0, maxY - minY)
       const distToCursor = Math.hypot(newX - cursorX, newY - cursorY)
 
       const yesRect = yesButtonRef.current?.getBoundingClientRect()
@@ -90,13 +100,17 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
           )
         : 999
 
-      if (distToCursor > 140 && distToYes > 130) {
+      if (distToCursor > 150 && distToYes > 140) {
         break
       }
       attempts++
     }
 
-    setNoPosition({ x: newX, y: newY })
+    // Hard clamp: the button must always stay inside the viewable UI
+    const clampedX = Math.min(Math.max(newX, minX), Math.max(minX, maxX))
+    const clampedY = Math.min(Math.max(newY, minY), Math.max(minY, maxY))
+
+    setNoPosition({ x: clampedX, y: clampedY })
     setEvasionCount((prev) => prev + 1)
   }
 
@@ -105,6 +119,56 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
     setEvasionCount(0)
     setNoPosition(null)
   }
+
+  // Track the cursor globally so the NO bubble can detect approach instantly
+  useEffect(() => {
+    const onPointerMove = (e: PointerEvent) => {
+      pointerPos.current = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener('pointermove', onPointerMove)
+    return () => window.removeEventListener('pointermove', onPointerMove)
+  }, [])
+
+  // Proximity radar: checks every ~16ms — if the cursor gets close to the
+  // NO bubble it teleports before the click can land
+  useEffect(() => {
+    if (hasAccepted) return
+    const id = window.setInterval(() => {
+      const el = noButtonRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const cx = rect.left + rect.width / 2
+      const cy = rect.top + rect.height / 2
+      const dist = Math.hypot(pointerPos.current.x - cx, pointerPos.current.y - cy)
+      if (dist < Math.max(rect.width, rect.height) * 0.75) {
+        dodgeNoButton()
+      }
+    }, 16)
+    return () => window.clearInterval(id)
+  })
+
+  // Keep the dodged position inside the viewport if the window resizes
+  useEffect(() => {
+    const onResize = () => {
+      setNoPosition((prev) => {
+        if (!prev) return prev
+        const BUBBLE_BOX = 120
+        const EDGE_PAD = 72
+        return {
+          x: Math.min(
+            Math.max(prev.x, EDGE_PAD),
+            Math.max(EDGE_PAD, window.innerWidth - BUBBLE_BOX - EDGE_PAD)
+          ),
+          y: Math.min(
+            Math.max(prev.y, EDGE_PAD + 30),
+            Math.max(EDGE_PAD + 30, window.innerHeight - BUBBLE_BOX - EDGE_PAD)
+          ),
+        }
+      })
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   return (
     <div className="relative z-20 flex flex-col items-center justify-center p-4 w-full max-w-lg select-none">
@@ -176,8 +240,9 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
 
               {/* NO BUBBLE (Evasive) */}
               <motion.div
-                onMouseEnter={dodgeNoButton}
-                onTouchStart={dodgeNoButton}
+                ref={noButtonRef}
+                onPointerEnter={dodgeNoButton}
+                onPointerDown={dodgeNoButton}
                 animate={
                   noPosition
                     ? {
@@ -202,6 +267,10 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
                       'inset 3px 4px 8px rgba(255, 255, 255, 0.7), inset -4px -5px 12px rgba(0, 240, 255, 0.5), 0 0 20px rgba(255, 0, 127, 0.4)',
                   }}
                 >
+                  {/* CHASE ME tag */}
+                  <span className="absolute -top-9 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap px-2.5 py-1 rounded-full border border-[#ff007f]/60 bg-[#1a0512]/90 text-[9px] font-mono font-bold tracking-[0.25em] text-[#ff007f] shadow-[0_0_12px_rgba(255,0,127,0.55)] animate-pulse pointer-events-none">
+                    CHASE ME
+                  </span>
                   <span className="absolute top-2 left-4 w-5 h-2.5 rounded-full bg-white/80 blur-[0.6px] -rotate-40 pointer-events-none" />
                   <span className="text-xl font-mono font-black text-white tracking-widest drop-shadow-[0_0_10px_#ff007f]">
                     NO
