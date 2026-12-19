@@ -20,6 +20,8 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
   const noButtonRef = useRef<HTMLDivElement | null>(null)
   const pointerPos = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 })
   const lastDodgeRef = useRef(0)
+  // Last 10 positions the NO bubble occupied — it must not revisit them
+  const posHistoryRef = useRef<{ x: number; y: number }[]>([])
 
   // Trigger heart confetti celebration
   const handleAccept = () => {
@@ -62,6 +64,14 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
     lastDodgeRef.current = now
     if (e) e.preventDefault()
 
+    // Record where the bubble currently is — banned for the next 10 dodges
+    const el = noButtonRef.current
+    if (el) {
+      const rect = el.getBoundingClientRect()
+      posHistoryRef.current.push({ x: rect.left, y: rect.top })
+      if (posHistoryRef.current.length > 10) posHistoryRef.current.shift()
+    }
+
     // Cursor position: from the event if present, else the tracked pointer
     let cursorX = pointerPos.current.x
     let cursorY = pointerPos.current.y
@@ -100,8 +110,11 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
           )
         : 999
 
-      if (distToCursor > 150 && distToYes > 140) {
-        break
+      if (distToCursor > 170 && distToYes > 150) {
+        const revisitsHistory = posHistoryRef.current.some(
+          (p) => Math.hypot(newX - p.x, newY - p.y) < 130
+        )
+        if (!revisitsHistory) break
       }
       attempts++
     }
@@ -118,6 +131,7 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
     setHasAccepted(false)
     setEvasionCount(0)
     setNoPosition(null)
+    posHistoryRef.current = []
   }
 
   // Track the cursor globally so the NO bubble can detect approach instantly
@@ -249,7 +263,7 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
                         position: 'fixed',
                         left: noPosition.x,
                         top: noPosition.y,
-                        transition: { type: 'spring', damping: 14, stiffness: 350 },
+                        transition: { type: 'tween', duration: 0.12, ease: 'easeOut' },
                       }
                     : {
                         y: [3, -3, 3],
