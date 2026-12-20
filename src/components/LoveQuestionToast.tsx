@@ -134,32 +134,24 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
     posHistoryRef.current = []
   }
 
-  // Track the cursor globally so the NO bubble can detect approach instantly
+  // Track the cursor globally and check proximity on pointermove (avoids 16ms polling reflows)
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
       pointerPos.current = { x: e.clientX, y: e.clientY }
-    }
-    window.addEventListener('pointermove', onPointerMove)
-    return () => window.removeEventListener('pointermove', onPointerMove)
-  }, [])
-
-  // Proximity radar: checks every ~16ms — if the cursor gets close to the
-  // NO bubble it teleports before the click can land
-  useEffect(() => {
-    if (hasAccepted) return
-    const id = window.setInterval(() => {
+      if (hasAccepted) return
       const el = noButtonRef.current
       if (!el) return
       const rect = el.getBoundingClientRect()
       const cx = rect.left + rect.width / 2
       const cy = rect.top + rect.height / 2
-      const dist = Math.hypot(pointerPos.current.x - cx, pointerPos.current.y - cy)
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy)
       if (dist < Math.max(rect.width, rect.height) * 0.75) {
-        dodgeNoButton()
+        dodgeNoButton(e as unknown as React.MouseEvent)
       }
-    }, 16)
-    return () => window.clearInterval(id)
-  })
+    }
+    window.addEventListener('pointermove', onPointerMove)
+    return () => window.removeEventListener('pointermove', onPointerMove)
+  }, [hasAccepted])
 
   // Keep the dodged position inside the viewport if the window resizes
   useEffect(() => {
@@ -195,7 +187,7 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: -20 }}
             transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-            className="relative w-full rounded-3xl p-8 backdrop-blur-2xl border border-white/10 text-center"
+            className="relative w-full rounded-3xl p-8 backdrop-blur-md border border-white/10 text-center"
             style={{
               background: 'rgba(13, 8, 25, 0.75)',
               boxShadow:
@@ -252,26 +244,27 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
                 <Heart className="w-3.5 h-3.5 text-[#ff007f] fill-[#ff007f] drop-shadow-[0_0_6px_#ff007f] mt-0.5" />
               </motion.button>
 
-              {/* NO BUBBLE (Evasive) */}
-              <motion.div
-                ref={noButtonRef}
-                onPointerEnter={dodgeNoButton}
-                onPointerDown={dodgeNoButton}
-                animate={
-                  noPosition
-                    ? {
-                        position: 'fixed',
-                        left: noPosition.x,
-                        top: noPosition.y,
-                        transition: { type: 'tween', duration: 0.12, ease: 'easeOut' },
-                      }
-                    : {
-                        y: [3, -3, 3],
-                        transition: { repeat: Infinity, duration: 3, ease: 'easeInOut' },
-                      }
-                }
-                className="cursor-not-allowed select-none z-50"
-              >
+              {/* NO BUBBLE (Evasive) — fixed-size slot prevents YES from jumping when NO detaches */}
+              <div className="w-24 h-24 shrink-0">
+                <motion.div
+                  ref={noButtonRef}
+                  onPointerEnter={dodgeNoButton}
+                  onPointerDown={dodgeNoButton}
+                  animate={
+                    noPosition
+                      ? {
+                          position: 'fixed',
+                          left: noPosition.x,
+                          top: noPosition.y,
+                          transition: { type: 'tween', duration: 0.12, ease: 'easeOut' },
+                        }
+                      : {
+                          y: [3, -3, 3],
+                          transition: { repeat: Infinity, duration: 3, ease: 'easeInOut' },
+                        }
+                  }
+                  className="cursor-not-allowed select-none z-50"
+                >
                 <div
                   className="relative w-24 h-24 rounded-full flex flex-col items-center justify-center pointer-events-auto"
                   style={{
@@ -294,6 +287,7 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
                   </span>
                 </div>
               </motion.div>
+              </div>
             </div>
           </motion.div>
         ) : (
@@ -303,7 +297,7 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
             initial={{ opacity: 0, scale: 0.8, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: 'spring', damping: 18, stiffness: 280 }}
-            className="relative w-full rounded-3xl p-8 backdrop-blur-2xl border border-white/10 text-center"
+            className="relative w-full rounded-3xl p-8 backdrop-blur-md border border-white/10 text-center"
             style={{
               background: 'rgba(13, 8, 25, 0.85)',
               boxShadow:

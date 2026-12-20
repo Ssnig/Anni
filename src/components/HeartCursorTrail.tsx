@@ -13,7 +13,8 @@ export function HeartCursorTrail() {
         const ctx = canvas.getContext('2d')
         if (!ctx) return
 
-        let animationFrameId: number
+        let animationFrameId = 0
+        let isRunning = false
         const particles: HeartParticle[] = []
         let lastX = 0
         let lastY = 0
@@ -47,12 +48,15 @@ export function HeartCursorTrail() {
             ctx.bezierCurveTo(14,-8,5,-12,0,-4)
             ctx.closePath()
 
-            ctx.shadowBlur =6
-            ctx.shadowColor=color
-            ctx.strokeStyle=color
-            ctx.lineWidth=1.6
+            // Lightweight outer glow stroke instead of expensive GPU shadowBlur
+            ctx.strokeStyle = `${color}44`
+            ctx.lineWidth = 3.8
             ctx.stroke()
-            ctx.fillStyle = color === '#ffffff' ? 'rgba(255,255,255,0.4)':`${color}33`
+
+            ctx.strokeStyle = color
+            ctx.lineWidth = 1.6
+            ctx.stroke()
+            ctx.fillStyle = color === '#ffffff' ? 'rgba(255,255,255,0.4)' : `${color}33`
             ctx.fill()
             ctx.restore()
         }
@@ -60,8 +64,6 @@ export function HeartCursorTrail() {
         const drawSpark = (x:number,y:number,size:number,color:string)=>{
             ctx.save()
             ctx.translate(x,y)
-            ctx.shadowBlur=5
-            ctx.shadowColor=color
             ctx.fillStyle=color
             
             ctx.beginPath()
@@ -88,7 +90,7 @@ export function HeartCursorTrail() {
                     colorIndex =(colorIndex + 1)%CYBER_COLORS.length
                     const  isHeart=Math.random()>0.35
 
-                    if (particles.length >= 240) particles.shift()
+                    if (particles.length >= 75) particles.shift()
                     particles.push({
                         x:clientX+(Math.random()-0.5)*10,
                         y:clientY +(Math.random()-0.5)*10,
@@ -108,6 +110,10 @@ export function HeartCursorTrail() {
             }
             lastX=clientX
             lastY=clientY
+            if (!isRunning && particles.length > 0) {
+                isRunning = true
+                animationFrameId = requestAnimationFrame(animate)
+            }
         }
 
         const handleMouseMove = (e:MouseEvent)=>onPointerMove(e.clientX,e.clientY)
@@ -165,9 +171,12 @@ export function HeartCursorTrail() {
             }
             ctx.globalAlpha = 1.0
             ctx.globalCompositeOperation = 'source-over'
-            animationFrameId = requestAnimationFrame(animate)
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animate)
+            } else {
+                isRunning = false
+            }
         }
-        animate()
 
         return () =>{
             window.removeEventListener('resize',resize)

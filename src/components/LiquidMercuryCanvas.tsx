@@ -26,9 +26,11 @@ export function LiquidMercuryCanvas() {
         if (!canvas) return
         const ctx = canvas.getContext('2d')
         if (!ctx) return
-        let animationFrameId: number
+        let animationFrameId = 0
+        let isRunning = false
         const waves: MercuryWave[] = []
         const droplets: MercuryDroplet[] = []
+        const echoTimers = new Set<number>()
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
             canvas.width = window.innerWidth * dpr
@@ -47,7 +49,8 @@ export function LiquidMercuryCanvas() {
                 amplitude:1.0,
                 decay:0.012,
             })
-            setTimeout(()=>{
+            const timerId = window.setTimeout(()=>{
+                echoTimers.delete(timerId)
                 waves.push({
                     x:clientX,
                     y:clientY,
@@ -58,6 +61,7 @@ export function LiquidMercuryCanvas() {
                     decay:0.016,
                 })
             },70)
+            echoTimers.add(timerId)
 
             const dropletCount = 6 + Math.floor(Math.random()*5) 
             for(let i=0;i<dropletCount;i++){
@@ -76,6 +80,10 @@ export function LiquidMercuryCanvas() {
         }
         const handlePointerDown = (e:PointerEvent)=>{
             createSplash(e.clientX,e.clientY)
+            if (!isRunning) {
+                isRunning = true
+                animationFrameId = requestAnimationFrame(animate)
+            }
         }
         window.addEventListener('pointerdown',handlePointerDown)
         const animate = () =>{
@@ -99,8 +107,6 @@ export function LiquidMercuryCanvas() {
                 ctx.beginPath()
                 ctx.arc(w.x,w.y,Math.max(0,w.radius-2),0,Math.PI*2)
                 ctx.strokeStyle=`rgba(255,255,255,${w.amplitude*0.85})`
-                ctx.shadowBlur=12*w.amplitude
-                ctx.shadowColor='#00f0ff'
                 ctx.lineWidth=2.5*w.amplitude
                 ctx.stroke()
                 ctx.beginPath()
@@ -137,17 +143,19 @@ export function LiquidMercuryCanvas() {
                 ctx.arc(d.x,d.y,d.radius,0,Math.PI*2)
                 ctx.fillStyle=grad
                 ctx.globalAlpha=d.alpha
-                ctx.shadowBlur=8
-                ctx.shadowColor='#00f0ff'
                 ctx.fill()
                 ctx.restore()
             }
-            animationFrameId = requestAnimationFrame(animate)
+            if (waves.length > 0 || droplets.length > 0) {
+                animationFrameId = requestAnimationFrame(animate)
+            } else {
+                isRunning = false
+            }
         }
-        animate()
         return()=>{
             window.removeEventListener('resize',resize)
             window.removeEventListener('pointerdown',handlePointerDown)
+            echoTimers.forEach((id) => window.clearTimeout(id))
             cancelAnimationFrame(animationFrameId)
         }
     },[])

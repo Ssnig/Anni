@@ -17,7 +17,7 @@ const RING_COUNT = 42
 const SPOKE_COUNT = 28
 const STAR_COUNT = 140
 
-export function TunnelLoader({ duration = 4200, onComplete }: TunnelLoaderProps) {
+export function TunnelLoader({ duration = 1600, onComplete }: TunnelLoaderProps) {
     const canvasRef = useRef<HTMLCanvasElement | null>(null)
     const onCompleteRef = useRef(onComplete)
     const finishedRef = useRef(false)
@@ -164,19 +164,16 @@ export function TunnelLoader({ duration = 4200, onComplete }: TunnelLoaderProps)
             ctx.arc(cx, cy, coreR, 0, Math.PI * 2)
             ctx.fill()
 
-            // --- HUD text ---
+            // --- HUD text (without expensive shadowBlur) ---
             ctx.globalCompositeOperation = 'source-over'
             ctx.textAlign = 'center'
             const pct = Math.round(t * 100)
             ctx.font = `700 ${30 * dpr}px "Courier New", monospace`
             ctx.fillStyle = '#00f0ff'
-            ctx.shadowColor = '#00f0ff'
-            ctx.shadowBlur = 18 * dpr
             ctx.fillText(`TRANSMITTING ${pct}%`, cx, cy - 8 * dpr)
-            ctx.shadowBlur = 0
             ctx.font = `500 ${13 * dpr}px "Courier New", monospace`
             ctx.fillStyle = 'rgba(255, 255, 255, 0.65)'
-            ctx.fillText('ENTERING NEXT PAGE', cx, cy + 22 * dpr)
+            ctx.fillText('TAP TO SKIP · ENTERING NEXT PAGE', cx, cy + 22 * dpr)
 
             // --- End-of-tunnel white flash ---
             if (t >= 1) {
@@ -202,8 +199,17 @@ export function TunnelLoader({ duration = 4200, onComplete }: TunnelLoaderProps)
         }
     }, [duration])
 
+    const skip = () => {
+        if (finishedRef.current) return
+        finishedRef.current = true
+        onCompleteRef.current?.()
+    }
+
     return (
-        <div className="fixed inset-0 z-[70] bg-[#020104]">
+        <div
+            onClick={skip}
+            className="fixed inset-0 z-[70] bg-[#020104] cursor-pointer"
+        >
             <canvas ref={canvasRef} className="w-full h-full" />
         </div>
     )

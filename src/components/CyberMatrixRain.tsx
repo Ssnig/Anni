@@ -112,12 +112,33 @@ export function CyberMatrixRain({
         }
 
         let streams: Stream[] = []
+        let auraCanvas: HTMLCanvasElement | null = null
+        let auraSize = 0
+
+        const buildAuraCache = () => {
+            const r = Math.ceil(scaledRadius * 1.25)
+            auraSize = r * 2
+            if (!auraCanvas) auraCanvas = document.createElement('canvas')
+            auraCanvas.width = auraSize
+            auraCanvas.height = auraSize
+            const aCtx = auraCanvas.getContext('2d')
+            if (!aCtx) return
+            const grad = aCtx.createRadialGradient(r, r, 0, r, r, r)
+            grad.addColorStop(0, 'rgba(255, 45, 135, 0.18)')
+            grad.addColorStop(0.35, 'rgba(0, 240, 255, 0.10)')
+            grad.addColorStop(0.75, 'rgba(180, 20, 120, 0.03)')
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)')
+            aCtx.fillStyle = grad
+            aCtx.fillRect(0, 0, auraSize, auraSize)
+        }
+
         const handleResize = () => {
             dpr = Math.min(window.devicePixelRatio || 1, 1.5)
             width = canvas.width = window.innerWidth * dpr
             height = canvas.height = window.innerHeight * dpr
             scaledFontSize = fontSize * dpr
             scaledRadius = spotlightRadius * dpr
+            buildAuraCache()
             const columns = Math.floor(width / (scaledFontSize * 0.9))
             streams = []
             for (let i = 0; i < columns; i++) {
@@ -143,6 +164,11 @@ export function CyberMatrixRain({
         let lastTime = performance.now()
 
         const render = (now: number) => {
+            if (document.hidden) {
+                lastTime = now
+                animId = requestAnimationFrame(render)
+                return
+            }
             const dt = Math.min(now - lastTime, 64)
             const dtRatio = dt / 16.67
             lastTime = now
@@ -167,7 +193,7 @@ export function CyberMatrixRain({
                 const isPink = stream.colorType === 'pink'
                 for (let i = 0; i < stream.chars.length; i++) {
                     const charY = stream.y - i * scaledFontSize
-                    if (charY < -scaledFontSize * 0.5) continue
+                    if (charY < -scaledFontSize * 0.5 || charY > height + scaledFontSize) continue
                     const charX = stream.x + scaledFontSize * 0.5
                     const dx = charX - pointer.x
                     const dy = charY - pointer.y
@@ -212,27 +238,14 @@ export function CyberMatrixRain({
                 }
             }
 
-            // 3. Atmospheric Flashlight Aura (drawn once after all streams finish)
-            ctx.save()
-            ctx.globalCompositeOperation = 'lighter'
-            const aura = ctx.createRadialGradient(
-                pointer.x,
-                pointer.y,
-                0,
-                pointer.x,
-                pointer.y,
-                scaledRadius * 1.25
-            )
-            aura.addColorStop(0, 'rgba(255, 45, 135, 0.18)')
-            aura.addColorStop(0.35, 'rgba(0, 240, 255, 0.10)')
-            aura.addColorStop(0.75, 'rgba(180, 20, 120, 0.03)')
-            aura.addColorStop(1, 'rgba(0, 0, 0, 0)')
-
-            ctx.fillStyle = aura
-            ctx.beginPath()
-            ctx.arc(pointer.x, pointer.y, scaledRadius * 1.25, 0, Math.PI * 2)
-            ctx.fill()
-            ctx.restore()
+            // 3. Atmospheric Flashlight Aura (stamped from cached offscreen gradient)
+            if (auraCanvas) {
+                ctx.save()
+                ctx.globalCompositeOperation = 'lighter'
+                const half = auraSize * 0.5
+                ctx.drawImage(auraCanvas, pointer.x - half, pointer.y - half)
+                ctx.restore()
+            }
 
             animId = requestAnimationFrame(render)
         }

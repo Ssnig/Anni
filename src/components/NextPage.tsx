@@ -15,7 +15,7 @@ export function NextPage({ onGoBack, onOpenMemory, onOpenReasons, onOpenPlans }:
                 initial={{ opacity: 0, scale: 0.85, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ type: 'spring', damping: 20, stiffness: 260, delay: 0.2 }}
-                className="relative w-full rounded-3xl p-8 md:p-12 backdrop-blur-2xl border border-white/10 text-center"
+                className="relative w-full rounded-3xl p-8 md:p-12 backdrop-blur-md border border-white/10 text-center"
                 style={{
                     background: 'rgba(13, 8, 25, 0.75)',
                     boxShadow:
