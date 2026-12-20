@@ -1,0 +1,331 @@
+================================================================================
+  ANNIVERSARY WEBSITE — PERSONAL CONTENT FORM
+================================================================================
+Instructions:
+- Fill in your real answers after "Your answer:" (or "Title:" / "Description:" / "Message:").
+- Leave any line blank if you want to keep the current text.
+- If you want fewer items (e.g., 10 memories or 15 reasons instead of 30), just fill
+  in the ones you want and write [STOP HERE] after your last item.
+- When you are done, save this file and tell me: "I filled out content-form.txt".
+================================================================================
+
+
+--------------------------------------------------------------------------------
+SECTION 1: BROWSER TAB & GATE SCREEN ("Do you Love me?")
+Files: index.html, src/components/LoveQuestionToast.tsx
+--------------------------------------------------------------------------------
+
+1.1 Browser Tab Title
+[Current]: anni
+Your answer: 
+
+1.2 Top Status Badge (small glowing tag above the question)
+[Current]: LOVE_PROTOCOL_v4 // SECURE
+Your answer: 
+
+1.3 Main Question
+[Current]: Do you Love me?
+Your answer: 
+
+1.4 Subtitle under the question (before she tries to click NO)
+[Current]: Select your neural confirmation below: ✨
+Your answer: 
+
+1.5 Evasive "NO" Button Messages (shown one by one as she tries to click NO)
+  Message 1 [Current]: Wait... think carefully! 🥺
+  Your answer: 
+
+  Message 2 [Current]: System Warning: Option Deprecated ⚡
+  Your answer: 
+
+  Message 3 [Current]: Error 404: 'No' Not Found 🚀
+  Your answer: 
+
+  Message 4 [Current]: Overriding Denial Protocol... 💕
+  Your answer: 
+
+  Message 5 [Current]: Nice try! The universe says YES! ✨
+  Your answer: 
+
+  Message 6 [Current]: Resistance is mathematically impossible! 💖
+  Your answer: 
+
+1.6 Celebration Screen (shown after she clicks YES)
+  Badge [Current]: [ NEURAL_LINK: 100% SYNCHRONIZED ]
+  Your answer: 
+
+  Heading [Current]: I Knew It! ❤️
+  Your answer: 
+
+  Personal Love Note [Current]: Through every line of code, every pixel, and every heartbeat across time... my answer will always be YES for you too. Happy Anniversary, my love! ♾️
+  Your answer: 
+
+  Continue Button [Current]: CONTINUE
+  Your answer: 
+
+  Replay Button [Current]: Re-initialize Protocol
+  Your answer: 
+
+
+--------------------------------------------------------------------------------
+SECTION 2: NEXT CHAPTER HUB
+File: src/components/NextPage.tsx
+--------------------------------------------------------------------------------
+
+2.1 Top Status Badge
+[Current]: STAGE_02 // ACCESS_GRANTED
+Your answer: 
+
+2.2 Main Heading
+[Current]: The Next Chapter
+Your answer: 
+
+2.3 Welcome Paragraph
+[Current]: You made it through the tunnel. This is where your next page begins — fill this space with whatever comes next, my love. ♾️
+Your answer: 
+
+2.4 Menu Card Titles
+  Card 1 [Current]: Memory Lane
+  Your answer: 
+
+  Card 2 [Current]: Future Plans
+  Your answer: 
+
+  Card 3 [Current]: Reasons I Love You
+  Your answer: 
+
+2.5 Back Button
+[Current]: Return to Gate
+Your answer: 
+
+
+--------------------------------------------------------------------------------
+SECTION 3: MATRIX RAIN SECRET WORDS
+File: src/components/CyberMatrixRain.tsx
+--------------------------------------------------------------------------------
+
+3.1 Secret uppercase words / nicknames that fall in the background rain
+[Current]: I LOVE YOU, FOREVER, MY HEART, ALWAYS, ♥ LOVE ♥
+Your answer (comma-separated): 
+
+
+--------------------------------------------------------------------------------
+SECTION 4: MEMORY LANE (30 Photo Tunnel Slots)
+File: src/components/MemoryLane.tsx
+--------------------------------------------------------------------------------
+
+4.1 Header Subtitle
+[Current]: 30 memories parked in the tunnel
+Your answer: 
+
+4.2 Memory Slots (replace "MEMORY_01" / "untitled moment" with real titles & dates/captions)
+Slot 01 - Title:                       | Caption: 
+Slot 02 - Title:                       | Caption: 
+Slot 03 - Title:                       | Caption: 
+Slot 04 - Title:                       | Caption: 
+Slot 05 - Title:                       | Caption: 
+Slot 06 - Title:                       | Caption: 
+Slot 07 - Title:                       | Caption: 
+Slot 08 - Title:                       | Caption: 
+Slot 09 - Title:                       | Caption: 
+Slot 10 - Title:                       | Caption: 
+Slot 11 - Title:                       | Caption: 
+Slot 12 - Title:                       | Caption: 
+Slot 13 - Title:                       | Caption: 
+Slot 14 - Title:                       | Caption: 
+Slot 15 - Title:                       | Caption: 
+Slot 16 - Title:                       | Caption: 
+Slot 17 - Title:                       | Caption: 
+Slot 18 - Title:                       | Caption: 
+Slot 19 - Title:                       | Caption: 
+Slot 20 - Title:                       | Caption: 
+Slot 21 - Title:                       | Caption: 
+Slot 22 - Title:                       | Caption: 
+Slot 23 - Title:                       | Caption: 
+Slot 24 - Title:                       | Caption: 
+Slot 25 - Title:                       | Caption: 
+Slot 26 - Title:                       | Caption: 
+Slot 27 - Title:                       | Caption: 
+Slot 28 - Title:                       | Caption: 
+Slot 29 - Title:                       | Caption: 
+Slot 30 - Title:                       | Caption: 
+
+
+--------------------------------------------------------------------------------
+SECTION 5: FUTURE PLANS (12 Tetris Plan Blocks)
+File: src/data/plans.ts
+--------------------------------------------------------------------------------
+
+Plan 01 [Current: Tokyo Neon Getaway — Stroll through Shibuya crossing at midnight, slurp ramen at 3AM, and watch the skyline light up.]
+  Title: 
+  Description: 
+
+Plan 02 [Current: Northern Lights Chase — Fly to Tromsø in winter and stand under the aurora borealis holding hands.]
+  Title: 
+  Description: 
+
+Plan 03 [Current: Hot Air Balloon Ride — Rise above the clouds at sunrise over Cappadocia's fairy chimneys.]
+  Title: 
+  Description: 
+
+Plan 04 [Current: Beach Cabin Weekend — Waves, bonfire, and nowhere to be but beside you.]
+  Title: 
+  Description: 
+
+Plan 05 [Current: Museum Date — Wander slowly through a modern art museum, then get happily lost in the city.]
+  Title: 
+  Description: 
+
+Plan 06 [Current: Cooking Class — Burn the first pancake together, master the third, and feed each other the rest.]
+  Title: 
+  Description: 
+
+Plan 07 [Current: Road Trip Playlist — Windows down, wrong turns included, and a playlist that is entirely ours.]
+  Title: 
+  Description: 
+
+Plan 08 [Current: Stargazing Night — Blankets in the backyard, telescope optional, wonder absolutely guaranteed.]
+  Title: 
+  Description: 
+
+Plan 09 [Current: Amusement Park Day — Ride every roller coaster and win the biggest stuffed animal at the prize counter.]
+  Title: 
+  Description: 
+
+Plan 10 [Current: Cozy Rainy Day — Hot cocoa, a movie marathon, and zero plans except staying in together.]
+  Title: 
+  Description: 
+
+Plan 11 [Current: Anniversary Dinner — A table for two, candlelight, and a speech I will practice all year.]
+  Title: 
+  Description: 
+
+Plan 12 [Current: Forever Playlist — Write our song, record it, and play it at every anniversary from now on.]
+  Title: 
+  Description: 
+
+
+--------------------------------------------------------------------------------
+SECTION 6: REASONS I LOVE YOU (30 Falling Heart Reasons)
+File: src/data/reasons.ts
+--------------------------------------------------------------------------------
+
+Reason 01 [Current: The First Ping — The first time you said hi, my whole system lit up like a struck match...]
+  Title: 
+  Message: 
+
+Reason 02 [Current: Debugging My Heart — You found all my bugs and stayed anyway...]
+  Title: 
+  Message: 
+
+Reason 03 [Current: Uptime Forever — I have crashed, lagged, and blue-screened a thousand times...]
+  Title: 
+  Message: 
+
+Reason 04 [Current: Your Cursor — You move through my world like a cursor through code...]
+  Title: 
+  Message: 
+
+Reason 05 [Current: No Syntax Errors — With you, every sentence I speak parses perfectly...]
+  Title: 
+  Message: 
+
+Reason 06 [Current: The Best Commit — Meeting you was the best commit I ever pushed to my own life...]
+  Title: 
+  Message: 
+
+Reason 07 [Current: Bandwidth of Love — You occupy all my bandwidth and still demand more...]
+  Title: 
+  Message: 
+
+Reason 08 [Current: Root Access — You have root access to every locked folder in my chest...]
+  Title: 
+  Message: 
+
+Reason 09 [Current: Infinite Loop — Every moment with you loops back to the beginning...]
+  Title: 
+  Message: 
+
+Reason 10 [Current: Your Password — If love were a password, yours would be unbreakable...]
+  Title: 
+  Message: 
+
+Reason 11 [Current: The Missing Semicolon — Before you, my life was a sentence missing its ending...]
+  Title: 
+  Message: 
+
+Reason 12 [Current: Render Distance — You are the only thing in my world with infinite render distance...]
+  Title: 
+  Message: 
+
+Reason 13 [Current: Offline Sweetheart — Even when the whole world goes offline, you are the one notification I never mute.]
+  Title: 
+  Message: 
+
+Reason 14 [Current: The Warm Cache — Thinking about you is my warmest cache...]
+  Title: 
+  Message: 
+
+Reason 15 [Current: Your Emoji — If my emotions were emojis, every single one of them would be the heart-eyes one...]
+  Title: 
+  Message: 
+
+Reason 16 [Current: Zero Latency — My heart responds to you with zero latency...]
+  Title: 
+  Message: 
+
+Reason 17 [Current: The Safe Folder — You are the only folder on my desktop that is never corrupted...]
+  Title: 
+  Message: 
+
+Reason 18 [Current: Love in Plain Text — I could encrypt my feelings a thousand ways...]
+  Title: 
+  Message: 
+
+Reason 19 [Current: Your Version — You upgraded my heart to its best version without me ever asking...]
+  Title: 
+  Message: 
+
+Reason 20 [Current: The Anchor Tag — You are the anchor tag of my whole existence...]
+  Title: 
+  Message: 
+
+Reason 21 [Current: Fallen for You Twice — I fell for you once when we met, and I fall for you again...]
+  Title: 
+  Message: 
+
+Reason 22 [Current: My Favorite Exception — I break every rule for you...]
+  Title: 
+  Message: 
+
+Reason 23 [Current: The Quiet Hours — Even in my quiet hours, my thoughts autocomplete with your name...]
+  Title: 
+  Message: 
+
+Reason 24 [Current: Pixel Perfect — You are the only thing in my world that is pixel perfect...]
+  Title: 
+  Message: 
+
+Reason 25 [Current: The Shared Login — Sharing my whole world with you feels less like giving access...]
+  Title: 
+  Message: 
+
+Reason 26 [Current: Echo Chamber — When you say you love me, my heart echoes it back...]
+  Title: 
+  Message: 
+
+Reason 27 [Current: The Hold Key — You are the hold key on every promise I make...]
+  Title: 
+  Message: 
+
+Reason 28 [Current: Running on You — My heart runs on you the way a machine runs on power...]
+  Title: 
+  Message: 
+
+Reason 29 [Current: The Bookmarks — Every moment with you gets bookmarked in my memory...]
+  Title: 
+  Message: 
+
+Reason 30 [Current: Forever Synced — The clock on my wall says one thing, but my heart is permanently synced to yours...]
+  Title: 
+  Message: 
