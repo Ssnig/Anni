@@ -197,12 +197,12 @@ export function LoveQuestionToast({ onEnterNext }: { onEnterNext?: () => void })
             {/* Cyber Status Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-[#00f0ff]/30 text-[10px] font-mono tracking-[0.25em] text-[#00f0ff] uppercase mb-4 drop-shadow-[0_0_6px_#00f0ff]">
               <span className="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping" />
-              LOVE_PROTOCOL_v4 // SECURE
+              Happy Birthday To You
             </div>
 
             {/* The Question */}
             <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-linear-to-r from-[#00f0ff] via-white to-[#ff007f] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(255,0,127,0.5)] mb-3">
-              Do you Love me?
+              You Love Me ?
             </h2>
 
             {/* Subtitle / Playful Warnings */}
