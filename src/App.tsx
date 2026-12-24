@@ -8,8 +8,10 @@ import { MemoryLane } from './components/MemoryLane'
 import { ReasonsRain } from './components/ReasonsRain'
 import { FuturePlans } from './components/FuturePlans'
 import { TunnelLoader } from './components/TunnelLoader'
+import { FloatingPresentButton } from './components/FloatingPresentButton'
+import { PresentPage } from './components/PresentPage'
 
-type Stage = 'gate' | 'next' | 'memory' | 'reasons' | 'plans'
+type Stage = 'gate' | 'next' | 'memory' | 'reasons' | 'plans' | 'present'
 
 function App() {
   const [stage, setStage] = useState<Stage>('gate')
@@ -50,6 +52,14 @@ function App() {
       )}
       {stage === 'plans' && (
         <FuturePlans onGoBack={() => setStage('next')} />
+      )}
+      {stage === 'present' && (
+        <PresentPage onGoBack={() => setStage('next')} />
+      )}
+
+      {/* Floating Present button — visible on hub and sub-pages */}
+      {stage !== 'gate' && stage !== 'present' && !tunnelTo && (
+        <FloatingPresentButton onClick={() => travelTo('present')} />
       )}
 
       {/* Tunnel transition overlay — plays whenever traveling between pages */}
