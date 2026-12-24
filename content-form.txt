@@ -17,15 +17,15 @@ Files: index.html, src/components/LoveQuestionToast.tsx
 
 1.1 Browser Tab Title
 [Current]: anni
-Your answer: 
+Your answer: Happy Birthday 
 
 1.2 Top Status Badge (small glowing tag above the question)
 [Current]: LOVE_PROTOCOL_v4 // SECURE
-Your answer: 
+Your answer: Happy Birthdday To You
 
 1.3 Main Question
 [Current]: Do you Love me?
-Your answer: 
+Your answer: You Love Me ?
 
 1.4 Subtitle under the question (before she tries to click NO)
 [Current]: Select your neural confirmation below: ✨
@@ -157,52 +157,52 @@ File: src/data/plans.ts
 --------------------------------------------------------------------------------
 
 Plan 01 [Current: Tokyo Neon Getaway — Stroll through Shibuya crossing at midnight, slurp ramen at 3AM, and watch the skyline light up.]
-  Title: 
-  Description: 
+  Title: Yard
+  Description: Buy A Yard For Us To Grow Flowers
 
 Plan 02 [Current: Northern Lights Chase — Fly to Tromsø in winter and stand under the aurora borealis holding hands.]
-  Title: 
-  Description: 
+  Title: Home
+  Description: Build A Cozy Home For Us To Live In
 
 Plan 03 [Current: Hot Air Balloon Ride — Rise above the clouds at sunrise over Cappadocia's fairy chimneys.]
-  Title: 
-  Description: 
+  Title: Ring
+  Description: Propose to you
 
 Plan 04 [Current: Beach Cabin Weekend — Waves, bonfire, and nowhere to be but beside you.]
-  Title: 
-  Description: 
+  Title: Bagan Trip
+  Description: Visit Bagan and watch the sunrise together
 
 Plan 05 [Current: Museum Date — Wander slowly through a modern art museum, then get happily lost in the city.]
-  Title: 
-  Description: 
+  Title: Disney Date
+  Description: Visit Disney and create our own magic
 
 Plan 06 [Current: Cooking Class — Burn the first pancake together, master the third, and feed each other the rest.]
-  Title: 
-  Description: 
+  Title: Night Ride
+  Description: Ride around the city at night and see the lights
 
 Plan 07 [Current: Road Trip Playlist — Windows down, wrong turns included, and a playlist that is entirely ours.]
-  Title: 
-  Description: 
+  Title: Road Trip
+  Description: Drive around and explore new places
 
 Plan 08 [Current: Stargazing Night — Blankets in the backyard, telescope optional, wonder absolutely guaranteed.]
-  Title: 
-  Description: 
+  Title: Stargazing
+  Description: Look at the stars and dream together
 
 Plan 09 [Current: Amusement Park Day — Ride every roller coaster and win the biggest stuffed animal at the prize counter.]
-  Title: 
-  Description: 
+  Title: Rich
+  Description: Go to a rich area and experience luxury
 
 Plan 10 [Current: Cozy Rainy Day — Hot cocoa, a movie marathon, and zero plans except staying in together.]
-  Title: 
-  Description: 
+  Title: Cozy Day
+  Description: Stay in and enjoy each other's company
 
 Plan 11 [Current: Anniversary Dinner — A table for two, candlelight, and a speech I will practice all year.]
-  Title: 
-  Description: 
+  Title: Anniversary
+  Description: Celebrate our anniversary together
 
 Plan 12 [Current: Forever Playlist — Write our song, record it, and play it at every anniversary from now on.]
-  Title: 
-  Description: 
+  Title: Grow Together
+  Description: Let's get old together
 
 
 --------------------------------------------------------------------------------
@@ -211,8 +211,8 @@ File: src/data/reasons.ts
 --------------------------------------------------------------------------------
 
 Reason 01 [Current: The First Ping — The first time you said hi, my whole system lit up like a struck match...]
-  Title: 
-  Message: 
+  Title: First Encounter
+  Message: You Really Made My Day That Day
 
 Reason 02 [Current: Debugging My Heart — You found all my bugs and stayed anyway...]
   Title: 
